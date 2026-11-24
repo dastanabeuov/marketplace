@@ -1,10 +1,14 @@
-# production:
-#   periodic_cleanup:
-#     class: CleanSoftDeletedRecordsJob
-#     queue: background
-#     args: [ 1000, { batch_size: 500 } ]
-#     schedule: every hour
-#   periodic_command:
-#     command: "SoftDeletedRecord.due.delete_all"
-#     priority: 2
-#     schedule: at 5am every day
+production:
+  # Задачи, которые висят в очереди невыполненными дольше недели, удаляем:
+  # без этого очередь (storage/production_queue.sqlite3) может разрастись до
+  # заполнения диска — 2026-11-24 она заняла 21 GB и положила продакшн.
+  clear_stale_jobs:
+    class: SolidQueueStaleJobsCleanupJob
+    queue: background
+    schedule: every day at 4am
+
+  # Выполненные задачи Solid Queue хранит (preserve_finished_jobs), их надо
+  # чистить самим — стандартная задача из шаблона Rails 8.
+  clear_solid_queue_finished_jobs:
+    command: "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
+    schedule: every hour at minute 12

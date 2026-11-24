@@ -135,7 +135,7 @@ module ImageHelper
     return {} if blob.blank?
 
     unless blob.analyzed?
-      blob.analyze_later
+      enqueue_blob_analysis(blob)
       return {}
     end
 
@@ -147,6 +147,16 @@ module ImageHelper
   rescue StandardError => e
     Rails.logger.warn("Не удалось определить размеры вложения #{blob.filename}: #{e.message}")
     {}
+  end
+
+  # Хелпер вызывается на каждом рендере, а боты обходят каталог постоянно: без
+  # этой метки один и тот же файл ставился в очередь тысячи раз, пока задача не
+  # выполнится. Ставим анализ не чаще раза в час на файл.
+  def enqueue_blob_analysis(blob)
+    key = "image_helper/analyze_enqueued/#{blob.id}"
+    return unless Rails.cache.write(key, true, expires_in: 1.hour, unless_exist: true)
+
+    blob.analyze_later
   end
 
   # resize_to_limit только уменьшает и сохраняет пропорции, поэтому итоговый размер
