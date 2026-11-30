@@ -14,11 +14,11 @@ module ApplicationHelper
     link_to name, path, html_options.merge(class: classes)
   end
 
-  def dropdown_nav_link(name, items = [], &block)
+  def dropdown_nav_link(name, items = [], li_class: nil, &block)
     active = items.any? { |item| current_page?(item[:path]) }
     classes = [ "nav-link", "dropdown-toggle", (active ? "active" : nil) ].compact.join(" ")
 
-    content_tag(:li, class: "nav-item dropdown") do
+    content_tag(:li, class: [ "nav-item dropdown", li_class ].compact.join(" ")) do
       concat(
         link_to(name, "#",
           class: classes,

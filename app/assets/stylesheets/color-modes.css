@@ -88,7 +88,7 @@
   border: 1px solid #0a58ca; /* Бордер с четырех сторон */
   border-bottom: none; /* Убираем нижнюю границу */
   /*border-radius: 5px 5px 0 0;  Скругление углов сверху (если нужно) */
-  color: #0a58ca; /* Цвет текста активной вкладки */
+  color: #084298; /* Цвет текста активной вкладки (контраст ≥ 7:1 на #E9ECEF) */
 }
 [data-bs-theme="light"] .nav-tabs .nav-link:hover {
   color: #0a58ca; /* Цвет текста активной вкладки */
@@ -281,4 +281,22 @@
 }
 [data-bs-theme="dark"] .client-footer .nav-link {
   color: #adb5bd;
+}
+/* Кнопки «Войти»/«Регистрация» в шапке: стандартные #0d6efd/#198754
+   дают контраст ~3.8:1 на фоне навбара #E9ECEF (нужно ≥ 4.5:1). */
+.navbar.bg-gray-200 .btn-outline-primary {
+  --bs-btn-color: #0a58ca;
+  --bs-btn-border-color: #0a58ca;
+  --bs-btn-hover-bg: #0a58ca;
+  --bs-btn-hover-border-color: #0a58ca;
+  --bs-btn-active-bg: #084298;
+  --bs-btn-active-border-color: #084298;
+}
+.navbar.bg-gray-200 .btn-outline-success {
+  --bs-btn-color: #146c43;
+  --bs-btn-border-color: #146c43;
+  --bs-btn-hover-bg: #146c43;
+  --bs-btn-hover-border-color: #146c43;
+  --bs-btn-active-bg: #0f5132;
+  --bs-btn-active-border-color: #0f5132;
 }

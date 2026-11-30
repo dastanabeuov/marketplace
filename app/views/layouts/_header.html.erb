@@ -51,14 +51,12 @@
           <%= nav_link "🏢 #{ I18n.t('.brands') }", companies_path %>
         </li>
 
-        <div class="pt-1">
-          <%= dropdown_nav_link "🔧 #{ I18n.t('.mechanic') }",
-                mechanics.map { |m| { path: mechanic_path(m) } } do %>
-            <% mechanics.each do |mechanic| %>
-              <li><%= dropdown_item_link mechanic.name, mechanic_path(mechanic) %></li>
-            <% end %>
+        <%= dropdown_nav_link "🔧 #{ I18n.t('.mechanic') }",
+              mechanics.map { |m| { path: mechanic_path(m) } }, li_class: "pt-1" do %>
+          <% mechanics.each do |mechanic| %>
+            <li><%= dropdown_item_link mechanic.name, mechanic_path(mechanic) %></li>
           <% end %>
-        </div>
+        <% end %>
 
         <li class="nav-item">
           <%= nav_link "💼 #{ I18n.t('.vacancies') }", vacancies_path %>
