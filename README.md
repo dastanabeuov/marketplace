@@ -4,8 +4,8 @@
 
 ## ⚙️ Стек технологий
 
-- **Ruby** 3.4.3
-- **Rails** 8.0.2
+- **Ruby** 4.0.10
+- **Rails** 8.1.4
 - **PostgreSQL** в качестве базы данных
 - **Importmap** для управления JavaScript-зависимостями без Node.js
 - **Hotwire (Turbo + Stimulus)** для реактивного фронтенда
