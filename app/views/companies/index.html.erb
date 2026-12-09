@@ -1,9 +1,10 @@
 <% content_for :title, I18n.t('companies') %>
 <% content_for :description, I18n.t('meta.companies_description') %>
 
+<div class="catalog-page">
 <div class="searching-form mb-1">
   <form class="search-form" method="get">
-    <div class="row g-3 align-items-stretch">
+    <div class="row g-2 g-md-3 align-items-stretch">
       <!-- Селект компаний -->
       <div class="col-12 col-md-4">
         <select class="form-select h-100 py-2" name="company_id">
@@ -20,10 +21,11 @@
         </select>
       </div>
 
-      <!-- Поле поиска -->
-      <div class="col-12 col-md-4">
+      <!-- Поле поиска (на телефоне — в одной строке с кнопкой) -->
+      <div class="col-8 col-md-4">
         <input
-          type="text"
+          type="search"
+          enterkeyhint="search"
           name="query"
           value="<%= params[:query] %>"
           class="form-control h-100 py-2"
@@ -32,7 +34,7 @@
       </div>
 
       <!-- Кнопка поиска -->
-      <div class="col-12 col-md-4">
+      <div class="col-4 col-md-4">
         <button type="submit" class="btn btn-primary w-100 h-100">
           <i class="bi bi-search me-1"></i>
           <%= I18n.t('.find') %>
@@ -45,14 +47,14 @@
 <%# Проверка, был ли выполнен поиск %>
 <% search_performed = params[:company_id].present? || params[:query].present? %>
 
-<div class="album py-5 bg-body-tertiary px-2">
+<div class="album py-3 py-md-5 bg-body-tertiary px-0 px-md-2">
   <div class="container">
     <% if @companies.present? %>
-      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
-        <!-- div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3" -->
+      <%# На телефоне по две карточки в ряд, иначе список — очень длинная прокрутка %>
+      <div class="row row-cols-2 row-cols-md-4 g-2 g-sm-3 g-md-4">
         <%= render partial: "companies/company", collection: @companies %>
       </div>
-      <div class="row mt-5"><%= paginate @companies %></div>
+      <div class="row mt-4 mt-md-5"><%= paginate @companies %></div>
     <% else search_performed %>
       <%# Сообщение, если поиск был выполнен, но результатов нет %>
       <div class="alert alert-info text-center py-4">
@@ -64,4 +66,5 @@
       </div>
     <% end %>
   </div>
+</div>
 </div>

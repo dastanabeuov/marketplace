@@ -1,0 +1,11 @@
+<%# Боковое меню админки (вид — по образцу проекта Alash). Подключается из _nav.html.erb каждого раздела.
+    id="sidebar" + collapse: на телефоне его раскрывает кнопка ☰ в шапке (data-bs-target="#sidebar"). %>
+<nav id="sidebar" class="data-bs-theme col-md-3 col-lg-2 d-md-block sidebar admin-sidebar collapse">
+  <div class="admin-sidebar-nav">
+    <p class="admin-sidebar-section"><%= I18n.t('admin_menu_main') %></p>
+    <%= render "admin/shared/main_menu" %>
+
+    <p class="admin-sidebar-section"><%= I18n.t('admin_menu_site') %></p>
+    <%= render "admin/shared/link_tutorial" %>
+  </div>
+</nav>

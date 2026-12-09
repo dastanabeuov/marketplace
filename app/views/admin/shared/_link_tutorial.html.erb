@@ -1,59 +1,19 @@
-<div class="tutorial-links my-5">
-  <!---
-  <li class="nav-item my-1">
-    <%#= link_to "#", class: "btn btn-sm btn-outline-secondary border border-secondary-subtle ms-3 mt-2" do %>
-      📖 <%#= I18n.t('.read_tutorial') %>
-    <%# end %>
-  </li>
-  <li class="nav-item my-1">
-    <%#= link_to "#", class: "btn btn-sm btn-outline-secondary border border-secondary-subtle ms-3 mt-2" do %>
-      ⚡️ <%#= I18n.t('.volt_qna') %>
-    <%# end %>
-  </li>
-  <li class="nav-item my-1">
-    <%#= link_to "#", class: "btn btn-sm btn-outline-secondary border border-secondary-subtle ms-3 mt-2" do %>
-      ☕ <%#= I18n.t('.coffee_chat') %>
-    <%# end %>
-  </li>
-  --->
-  <li class="nav-item my-1">
-    <%= link_to "/admin/active-storage-dashboard", class: "btn btn-sm btn-outline-secondary border border-secondary-subtle ms-3 mt-2" do %>
-      ⚡️ <%= I18n.t('.view_uploaded_files') %>
-    <% end %>
-  </li>
-  <li class="nav-item my-1">
-    <%= link_to admin_contact_path, class: "btn btn-sm btn-outline-secondary border border-secondary-subtle ms-3 mt-2" do %>
-      📞 <%= I18n.t('.contacts') %>
-    <% end %>
-  </li>
-  <li class="nav-item my-1">
-    <%= link_to admin_about_path, class: "btn btn-sm btn-outline-secondary border border-secondary-subtle ms-3 mt-2" do %>
-      ℹ️ <%= I18n.t('.about') %>
-    <% end %>
-  </li>
-  <li class="nav-item my-1">
-    <%= link_to admin_mechanics_path, class: "btn btn-sm btn-outline-secondary border border-secondary-subtle ms-3 mt-2" do %>
-      🔧 <%= I18n.t('.mechanic') %>
-    <% end %>
-  </li>
-  <li class="nav-item my-1">
-    <%= link_to admin_vacancies_path, class: "btn btn-sm btn-outline-secondary border border-secondary-subtle ms-3 mt-2" do %>
-      💼 <%= I18n.t('.vacancy') %>
-    <% end %>
-  </li>
-  <li class="nav-item my-1">
-    <%= link_to admin_privacy_policy_path, class: "btn btn-sm btn-outline-secondary border border-secondary-subtle ms-3 mt-2" do %>
-      🔒 <%= I18n.t('.privacy_policy') %>
-    <% end %>
-  </li>
-  <li class="nav-item my-1">
-    <%= link_to admin_terms_of_use_site_path, class: "btn btn-sm btn-outline-secondary border border-secondary-subtle ms-3 mt-2" do %>
-      📜 <%= I18n.t('.terms_of_use_site') %>
-    <% end %>
-  </li>
-  <li class="nav-item my-1">
-    <%= link_to admin_sitename_path, class: "btn btn-sm btn-outline-secondary border border-secondary-subtle ms-3 mt-2" do %>
-      © <%= current_year %> <%= site_name %>
-    <% end %>
-  </li>
-</div>
+<%# Раздел «Страницы сайта» бокового меню: одиночные страницы и служебные ссылки %>
+<% site_links = [
+  [ "/admin/active-storage-dashboard", "bi-cloud-arrow-up", I18n.t('view_uploaded_files') ],
+  [ admin_contact_path,                "bi-telephone",      I18n.t('contacts') ],
+  [ admin_about_path,                  "bi-info-circle",    I18n.t('about') ],
+  [ admin_mechanics_path,              "bi-wrench",         I18n.t('mechanic') ],
+  [ admin_vacancies_path,              "bi-briefcase",      I18n.t('vacancy') ],
+  [ admin_privacy_policy_path,         "bi-shield-lock",    I18n.t('privacy_policy') ],
+  [ admin_terms_of_use_site_path,      "bi-file-earmark-text", I18n.t('terms_of_use_site') ],
+  [ admin_sitename_path,               "bi-c-circle",       "#{current_year} #{site_name}" ]
+] %>
+<% site_links.each do |path, icon, name| %>
+  <%# В path может быть ?locale=… — сравниваем только путь %>
+  <% active = request.path.start_with?(URI.parse(path).path) %>
+  <%= link_to path, class: "admin-sidebar-link #{'active' if active}", aria: (active ? { current: "page" } : {}) do %>
+    <i class="bi <%= icon %>" aria-hidden="true"></i>
+    <span class="admin-sidebar-link-text"><%= name %></span>
+  <% end %>
+<% end %>

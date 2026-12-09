@@ -1,10 +1,9 @@
+<%# Пункты меню из Admin::BaseController#set_main_menu %>
 <% @main_menu.each do |key, options| %>
-  <li class="nav-item">
-    <%= link_to options[:path], class: "nav-link #{'active' if options[:active]}", aria: (options[:active] ? { current: "page" } : {}) do %>
-      <% if options[:icon_svg].present? %>
-        <%= options[:icon_svg].html_safe %>
-      <% end %>
-      <span class="ms-2"><%= options[:name] %></span>
+  <%= link_to options[:path], class: "admin-sidebar-link #{'active' if options[:active]}", aria: (options[:active] ? { current: "page" } : {}) do %>
+    <% if options[:icon_svg].present? %>
+      <%= options[:icon_svg].html_safe %>
     <% end %>
-  </li>
+    <span class="admin-sidebar-link-text"><%= options[:name] %></span>
+  <% end %>
 <% end %>

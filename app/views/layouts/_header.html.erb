@@ -3,7 +3,7 @@
   <%= render 'shared/topbar' %>
 </div>
 
-<nav class="navbar navbar-expand-lg bg-gray-200 shadow">
+<nav class="navbar navbar-expand-lg bg-gray-200 shadow site-header">
   <div class="container">
     <%= link_to (site_name || t('.marketplace')), root_path, class: "navbar-brand fw-bold fs-5" %>
 
@@ -36,6 +36,9 @@
     </div>
 
     <div class="collapse navbar-collapse" id="mainNavbar">
+      <%# На телефоне — карточка, как панель контактов (#mobileTopbar); на десктопе обёртка
+          не влияет на раскладку (display: contents в style.css) %>
+      <div class="mobile-nav-panel">
       <!-- Desktop tabs -->
       <ul class="nav nav-tabs card-header-tabs me-auto mb-2 mb-lg-0 d-none d-lg-flex">
         <li class="nav-item">
@@ -131,6 +134,7 @@
           </li>
         <% end %>
       </ul>
+      </div>
     </div>
   </div>
 </nav>

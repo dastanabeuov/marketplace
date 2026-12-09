@@ -10,7 +10,10 @@ require "fileutils"
 
 module Parsers
   class BaumullerBrandsParser
-    PROGRESS_FILE = "log/baumuller_progress.json"
+    # В storage/ (volume marketplace_storage), а не в log/: log/ живёт внутри
+    # контейнера и обнуляется при каждом деплое — вместе с прогрессом.
+    PROGRESS_FILE = Rails.root.join("storage", "baumuller_progress.json").to_s
+    LOG_FILE      = Rails.root.join("storage", "baumuller_parsing.log").to_s
     BASE_URL    = "http://baumuller.kz".freeze
     MAX_RETRIES = 5
     MAX_CONSECUTIVE_FAILURES = 3  # сколько подряд неудач до остановки
@@ -367,7 +370,7 @@ module Parsers
         companies: @found_companies,
         status: "ok"
       }
-      File.open("log/baumuller_parsing.log", "a") { |f| f.puts entry.to_json }
+      File.open(LOG_FILE, "a") { |f| f.puts entry.to_json }
       log "Завершено: #{entry.inspect}"
     end
 

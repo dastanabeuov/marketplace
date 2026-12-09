@@ -26,6 +26,160 @@ body {
     height: 160px;
   }
 }
+/* ===== Шапка: кнопки «Контакты» (ⓘ) и «Меню» (☰) на телефоне ===== */
+/* Кнопка открытой панели подсвечена — как нажатая btn-outline-secondary.
+   aria-expanded="true" Bootstrap ставит сам, когда панель раскрыта */
+.navbar [data-bs-target="#mobileTopbar"][aria-expanded="true"],
+.navbar [data-bs-target="#mainNavbar"][aria-expanded="true"] {
+  color: var(--bs-btn-active-color);
+  background-color: var(--bs-btn-active-bg);
+  border-color: var(--bs-btn-active-border-color);
+}
+
+/* ===== Шапка сайта закреплена сверху (все ширины) ===== */
+/* .site-header — только клиентская шапка: style.css подключён и в админке,
+   а там своя .navbar с fixed-top, её не трогаем */
+.navbar.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+/* body { height: 100% } выше ограничивает sticky высотой одного экрана —
+   на клиентских страницах высоту отдаём контенту (min-vh-100 у body держит футер внизу) */
+body:has(> .site-header) {
+  height: auto;
+}
+@media (max-width: 991.98px) {
+  /* Раскрытая панель не должна уходить за низ экрана: прокручивается сама */
+  .site-header .navbar-collapse,
+  .site-header #mobileTopbar {
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+  }
+}
+
+/* ===== Шапка: панель меню на телефоне — карточкой, как панель контактов ===== */
+/* Стили карточки на обёртке, а не на #mainNavbar: у элемента .collapse нельзя
+   менять padding — сломается анимация раскрытия */
+@media (max-width: 991.98px) {
+  .mobile-nav-panel {
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background-color: var(--bs-body-bg);
+    border: var(--bs-border-width) solid var(--bs-border-color-translucent);
+    border-radius: var(--bs-border-radius);
+  }
+}
+@media (min-width: 992px) {
+  .mobile-nav-panel {
+    display: contents;
+  }
+}
+
+/* ===== Шапка: выпадающие списки в мобильном меню ===== */
+/* В свёрнутом меню (до lg) Bootstrap делает .dropdown-menu статичным: список
+   встаёт в поток и раздвигает меню. Делаем все списки меню (Механику, язык, тема,
+   пользователь) поверх, под своей кнопкой, по ширине пунктов */
+@media (max-width: 991.98px) {
+  .navbar .navbar-nav .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1050;
+    width: max-content;
+    min-width: 0;
+  }
+}
+
+/* ===== Контакты (contacts/show): иконки вместо подписей ===== */
+/* Цвет как у заголовка карточки (card-title): цвет текста текущей темы */
+.contact-icon {
+  color: var(--bs-body-color);
+}
+
+/* ===== Вакансии (vacancies/index, таблица DataTables) — только телефон ===== */
+@media (max-width: 575.98px) {
+  /* 16px — меньше iPhone при фокусе увеличивает всю страницу */
+  .vacancies-page div.dt-container .dt-search input,
+  .vacancies-page div.dt-container .dt-length select {
+    font-size: 16px;
+  }
+  .vacancies-page div.dt-container .dt-search input {
+    width: 100%;
+    margin-left: 0;
+  }
+  .vacancies-page table.dataTable {
+    font-size: 0.8rem;
+  }
+  /* Кнопки пагинации под палец; «Первая»/«Последняя» на узком экране лишние */
+  .vacancies-page div.dt-container .dt-paging .dt-paging-button {
+    min-height: 40px;
+    min-width: 40px;
+    padding: 8px 12px;
+    margin: 2px;
+  }
+  .vacancies-page div.dt-container .dt-paging .dt-paging-button.first,
+  .vacancies-page div.dt-container .dt-paging .dt-paging-button.last {
+    display: none;
+  }
+}
+
+/* ===== Главная (home/index) ===== */
+/* Блок картинки в трёх карточках: было inline min-height/line-height 150px */
+.home-page .home-feature-img {
+  min-height: 150px;
+  line-height: 150px;
+}
+@media (max-width: 575.98px) {
+  /* По ширине на узком экране даёт дыры между словами — выравниваем влево */
+  .home-page .text-justify {
+    text-align: left;
+  }
+  .home-page h1 {
+    font-size: 1.6rem;
+  }
+  .home-page .card-title.fs-3,
+  .home-page h3.fs-3,
+  .home-page .fs-3 {
+    font-size: 1.25rem !important;
+  }
+  .home-page .home-feature-img {
+    min-height: 100px;
+    line-height: 100px;
+  }
+  .home-page .home-feature-img img {
+    max-height: 90px !important;
+    width: auto;
+  }
+}
+
+/* ===== Списки-каталоги: товары (products/index) и компании (companies/index) ===== */
+/* Название — не больше двух строк, чтобы карточки в ряду были одной высоты */
+.catalog-page .product-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (max-width: 575.98px) {
+  /* Две карточки в ряд — картинка ниже, иначе карточка вытягивается */
+  .catalog-page .product-thumb {
+    height: 120px;
+  }
+  /* Кнопки карточки под палец: не меньше 40×40 */
+  .catalog-page .card .btn-sm {
+    min-width: 40px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* 16px — меньше iPhone при фокусе увеличивает всю страницу */
+  .catalog-page .search-form .form-control {
+    font-size: 16px;
+  }
+}
 /* В разметке у картинок проставлены атрибуты width/height — браузер по ним резервирует
    место и вёрстка не прыгает (CLS). Но Bootstrap для .card-img-top задаёт только
    width: 100%, высоту не трогает, поэтому без height: auto браузер берёт высоту прямо
@@ -253,6 +407,14 @@ main {
 .floating-contacts .fc-telegram { background-color: #229ed9; }
 .floating-contacts .fc-phone    { background-color: #0d6efd; }
 @media (max-width: 575.98px) {
+  /* На телефоне в ряд: столбик из трёх кнопок перекрывал карточки справа */
+  .floating-contacts {
+    flex-direction: row;
+  }
+  /* ...и не закрывали низ футера (иконки соцсетей) */
+  .client-footer {
+    padding-bottom: 4rem;
+  }
   .floating-contacts .fc-btn {
     width: 2.6rem;
     height: 2.6rem;

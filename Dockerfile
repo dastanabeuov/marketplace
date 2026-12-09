@@ -20,6 +20,7 @@ RUN apt-get update -qq && \
     cron \
     git \
     curl \
+    tzdata \
     libjemalloc2 \
     libvips \
     postgresql-client \
@@ -27,6 +28,15 @@ RUN apt-get update -qq && \
     libmariadb-dev \
     default-libmysqlclient-dev && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
+
+# supercronic исполняет crontab из config/schedule.rb без root
+# (см. config/schedule.rb и bin/docker-entrypoint)
+ARG SUPERCRONIC_VERSION=v0.2.52
+ARG SUPERCRONIC_SHA1SUM=ceb24d8f00dd413eae87e7ff0b3b10d065acbf98
+RUN curl -fsSLo /usr/local/bin/supercronic \
+      "https://github.com/aptible/supercronic/releases/download/${SUPERCRONIC_VERSION}/supercronic-linux-amd64" && \
+    echo "${SUPERCRONIC_SHA1SUM}  /usr/local/bin/supercronic" | sha1sum -c - && \
+    chmod +x /usr/local/bin/supercronic
 
 # Set production environment
 ENV RAILS_ENV="production" \
@@ -57,8 +67,8 @@ RUN bundle exec bootsnap precompile app/ lib/
 # Precompiling assets for production without requiring secret RAILS_MASTER_KEY
 RUN SECRET_KEY_BASE_DUMMY=1 ./bin/rails assets:precompile
 
-# Create or update the crontab file
-# RUN bundle exec whenever --update-crontab
+# Crontab из config/schedule.rb для supercronic
+RUN bundle exec whenever > config/crontab
 
 # Final stage for app image
 FROM base
@@ -67,10 +77,13 @@ FROM base
 COPY --from=build "${BUNDLE_PATH}" "${BUNDLE_PATH}"
 COPY --from=build /rails /rails
 
-# Run and own only the runtime files as a non-root user for security
+# Run and own only the runtime files as a non-root user for security.
+# public/ (без вложенных папок) — чтобы `sitemap:refresh` из crontab мог
+# записать карту сайта: sitemap_generator пишет прямо в public/.
 RUN groupadd --system --gid 1000 rails && \
     useradd rails --uid 1000 --gid 1000 --create-home --shell /bin/bash && \
-    chown -R rails:rails db log storage tmp
+    chown -R rails:rails db log storage tmp && \
+    chown rails:rails public public/sitemap.xml.gz
 USER 1000:1000
 
 # Entrypoint prepares the database.

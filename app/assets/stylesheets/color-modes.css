@@ -68,22 +68,7 @@
   color: #ffffff; /* светлый текст для темной темы */
 }
 
-/* Для светлой темы #e9ecef*/
-[data-bs-theme="light"] #sidebar {
-  background-color: #D4D8DB;
-}
-[data-bs-theme="light"] .sidebar .nav-link {
-  color: #333;
-}
-
-[data-bs-theme="light"] .sidebar .nav-link.active {
-  color: #0d6efd;
-  background-color: #E4E7E9;
-}
-[data-bs-theme="light"] .sidebar .nav-link {
-  color: #495057;
-}
-
+/* Для светлой темы: цвета бокового меню админки — в admin/sidebar.css */
 [data-bs-theme="light"] .nav-tabs .nav-link.active {
   border: 1px solid #0a58ca; /* Бордер с четырех сторон */
   border-bottom: none; /* Убираем нижнюю границу */
@@ -100,19 +85,6 @@
 }
 
 /* Для темной темы */
-[data-bs-theme="dark"] #sidebar {
-  background-color: #343A40;
-}
-[data-bs-theme="dark"] .sidebar .nav-link {
-  color: #333;
-}
-[data-bs-theme="dark"] .sidebar .nav-link.active {
-  color: #6ea8fe;
-  background-color: #42474D;
-}
-[data-bs-theme="dark"] .sidebar .nav-link {
-  color: #adb5bd;
-}
 
 [data-bs-theme="dark"] .nav-tabs .nav-link.active {
   border: 1px solid #adb5bd; /* Бордер с четырех сторон */

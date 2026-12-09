@@ -640,6 +640,11 @@ div.dt-container .dt-paging .dt-paging-button.disabled, div.dt-container .dt-pag
   background: transparent;
   box-shadow: none;
 }
+/* Неактивная кнопка при наведении: иначе ниже срабатывает `color: white !important`
+   на прозрачном фоне, и в светлой теме текст пропадает. */
+div.dt-container .dt-paging .dt-paging-button.disabled:hover {
+  color: var(--bs-primary) !important;
+}
 div.dt-container .dt-paging .dt-paging-button:hover {
   color: white !important;
   border: 1px solid #111;
@@ -743,7 +748,8 @@ html.dark .dt-container .dt-length select {
   border: 1px solid rgba(255, 255, 255, 0.2);
   background-color: var(--dt-html-background);
 }
-html.dark .dt-container .dt-paging .dt-paging-button.current, html.dark .dt-container .dt-paging .dt-paging-button.current:hover {
+html.dark .dt-container .dt-paging .dt-paging-button.current, html.dark .dt-container .dt-paging .dt-paging-button.current:hover,
+:root[data-bs-theme=dark] .dt-container .dt-paging .dt-paging-button.current, :root[data-bs-theme=dark] .dt-container .dt-paging .dt-paging-button.current:hover {
   border: 1px solid rgb(89, 91, 94);
   background: rgba(255, 255, 255, 0.15);
 }

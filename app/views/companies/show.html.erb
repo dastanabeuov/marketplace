@@ -4,12 +4,13 @@
   image: (@company.image.attached? ? url_for(@company.image) : nil),
   url: company_url(@company)
 ) %>
+<div class="catalog-page">
 <div class="row g-0 bg-body-tertiary position-relative mt-3">
   <div class="col-md-6 mb-md-0 p-md-4">
     <%= render "shared/attached_image", object: @company %>
   </div>
 
-  <div class="col-md-6 p-4 ps-md-0">
+  <div class="col-md-6 p-3 p-md-4 ps-md-0">
     <h1 class="card-title h3 mb-3"><%= @company.name %></h1>
 
     <p class="card-text"><%= @company.send("description_#{I18n.locale}") %></p>
@@ -23,17 +24,18 @@
   </div>
 </div>
 
-<div class="album py-5 bg-body-tertiary mt-2 px-2">
+<div class="album py-3 py-md-5 bg-body-tertiary mt-2 px-0 px-md-2">
   <div class="container">
     <h3>
       <small class="text-body-secondary"><mark><%= I18n.t('.products') %> <%= @company.name %>:</mark></small>
     </h3>
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
-    <!--div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3"-->
+    <%# На телефоне по две карточки в ряд, иначе список — очень длинная прокрутка %>
+    <div class="row row-cols-2 row-cols-md-4 g-2 g-sm-3 g-md-4">
       <%= render partial: "companies/product", collection: @products if @products.present? %>
     </div>
-    <div class="row mt-5">
+    <div class="row mt-4 mt-md-5">
       <%= paginate @products if @products.present? %>
     </div>
   </div>
+</div>
 </div>

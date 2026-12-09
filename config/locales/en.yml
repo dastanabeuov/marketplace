@@ -202,6 +202,9 @@ en:
   ######################
   view_uploaded_files: "View uploaded files"
   dashboard: "Dashboard"
+  # Заголовки разделов бокового меню админки
+  admin_menu_main: "Main"
+  admin_menu_site: "Site pages"
   dashboard_description: "A company can consist of many categories, each of which includes its own products. For example, one category may contain compressors, another - pumps, and so on. This allows for convenient organization of products, so that users can quickly find the desired products by category."
 
   sitename: "Site name"

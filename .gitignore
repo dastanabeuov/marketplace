@@ -49,3 +49,5 @@
 # Ignore all markdown files except README.md
 *.md
 !README.md
+# Crontab, собранный whenever из config/schedule.rb (генерируется в Dockerfile)
+/config/crontab

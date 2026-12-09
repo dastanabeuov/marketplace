@@ -4,7 +4,8 @@
     <%= render 'admin/shared/breadcrumbs' %>
     <h1><%= t('all_list') %></h1>
     <div class="table-responsive" 
-         data-controller="datatables" 
+         data-controller="datatables"
+         data-datatables-mobile-placeholder-value="true" 
          data-datatables-language-value="<%= I18n.locale %>" 
          data-datatables-options-value="<%= { 
            serverSide: true, 

@@ -1,18 +1,23 @@
 <div class="col">
-  <div class="card shadow-sm">
-    <%= render "shared/attached_image", object: product, size: :thumb, image_class: "product-thumb rounded-top" %>
-    <div class="card-body">
-      <p class="card-text"><%= product.name %></p>
-      <div class="d-flex justify-content-between align-items-center">
+  <div class="card shadow-sm h-100">
+    <%# Картинка и название — ссылки на товар: на телефоне в них проще попасть, чем в кнопку-глаз %>
+    <%= link_to product_company_path(@company, product), tabindex: "-1", aria: { hidden: true } do %>
+      <%= render "shared/attached_image", object: product, size: :thumb, image_class: "product-thumb rounded-top" %>
+    <% end %>
+    <div class="card-body d-flex flex-column p-2 p-sm-3">
+      <p class="card-text product-name mb-2">
+        <%= link_to product.name, product_company_path(@company, product), class: "link-body-emphasis text-decoration-none" %>
+      </p>
+      <div class="d-flex justify-content-between align-items-center mt-auto">
         <div class="btn-group">
           <%= render "companies/cart_button", product: product, cart: @cart %>
-          <%= button_to "<i class='bi bi-hand-index'></i>".html_safe, 
-              cart_path, 
+          <%= button_to "<i class='bi bi-hand-index'></i>".html_safe,
+              cart_path,
               method: :get,
               class: "btn btn-sm btn-outline-secondary",
               title: "#{I18n.t('.go_to_cart')}" %>
         </div>
-        <%= link_to product_company_path(@company, product), 
+        <%= link_to product_company_path(@company, product),
             class: "btn btn-sm btn-outline-secondary",
             title: "#{I18n.t('.view')} →" do %>
           <i class="bi bi-eye"></i>

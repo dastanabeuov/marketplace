@@ -1,39 +1,154 @@
-.sidebar {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 100;
-    padding: 90px 0 0;
-    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
-    z-index: 99;
+/* ===== Боковое меню админки (вид — по образцу проекта Alash) =====
+   Разметка: admin/shared/_sidebar.html.erb (подключается из _nav.html.erb каждого раздела).
+   Положение прежнее: колонка col-md-3 col-lg-2 под фиксированной шапкой,
+   на телефоне раскрывается кнопкой ☰ в шапке (Bootstrap collapse). */
+
+:root,
+[data-bs-theme="light"] {
+  --admin-sidebar-bg: #1f2a37;
+  /* Активный пункт «сливается» с рабочей областью справа — цвет как у фона страницы */
+  --admin-content-bg: #E4E7E9;
+  --admin-active-color: #0d6efd;
+}
+[data-bs-theme="dark"] {
+  --admin-content-bg: #42474D;
+  --admin-active-color: #6ea8fe;
 }
 
-/* На мобильных меню выезжает под шапкой. Высоту шапки в --admin-navbar-height
-   пишет контроллер navbar-offset, 7.4rem — запасное значение, если JS не отработал. */
+.sidebar {
+  position: fixed;
+  /* Под шапкой: её высоту в --admin-navbar-height пишет контроллер navbar-offset,
+     80px — запасное значение, если JS не отработал */
+  top: var(--admin-navbar-height, 80px);
+  bottom: 0;
+  left: 0;
+  z-index: 99;
+  padding: 0;
+  background-color: var(--admin-sidebar-bg);
+  color: #f1f5f9;
+}
+
+/* --- Навигация --- */
+.admin-sidebar-nav {
+  height: 100%;
+  overflow-y: auto;
+  /* Вогнутые уголки активного пункта рисуются тенью за правым краем — без этого
+     появилась бы горизонтальная прокрутка */
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  /* Справа без отступа: активный пункт доходит до края и переходит в страницу */
+  padding: 0 0 1rem 0.75rem;
+  font-size: 0.875rem;
+  scrollbar-width: thin;
+  scrollbar-color: #475569 transparent;
+}
+.admin-sidebar-section {
+  margin: 0;
+  padding: 1.25rem 0.75rem 0.5rem;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.admin-sidebar-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0.75rem 0.125rem 0;
+  padding: 0.4rem 0.75rem;
+  /* Не 999px: длинное название переносится на 2 строки, и «таблетка» стала бы овалом */
+  border-radius: 1.25rem;
+  color: #f1f5f9;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+.admin-sidebar-link:hover {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.admin-sidebar-link svg,
+.admin-sidebar-link .bi {
+  width: 1rem;
+  height: 1rem;
+  font-size: 1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+/* Колонка узкая (col-lg-2) — длинные названия переносятся, а не обрезаются */
+.admin-sidebar-link-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+  /* Перенос по слогам (язык — из <html lang>), а не посреди слова как попало */
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* Активный пункт — «вкладка», перетекающая в рабочую область справа:
+   скруглён только слева, дотянут до края, сверху и снизу вогнутые уголки */
+.admin-sidebar-link.active {
+  margin-right: 0;
+  border-radius: 1.25rem 0 0 1.25rem;
+  background-color: var(--admin-content-bg);
+  color: var(--admin-active-color);
+  font-weight: 600;
+}
+.admin-sidebar-link.active:hover {
+  background-color: var(--admin-content-bg);
+  color: var(--admin-active-color);
+}
+.admin-sidebar-link.active::before,
+.admin-sidebar-link.active::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 1rem;
+  height: 1rem;
+  pointer-events: none;
+}
+.admin-sidebar-link.active::before {
+  top: -1rem;
+  border-bottom-right-radius: 1rem;
+  box-shadow: 0.5rem 0.5rem 0 0.5rem var(--admin-content-bg);
+}
+.admin-sidebar-link.active::after {
+  bottom: -1rem;
+  border-top-right-radius: 1rem;
+  box-shadow: 0.5rem -0.5rem 0 0.5rem var(--admin-content-bg);
+}
+
+/* На телефоне меню раскрывается на всю ширину под шапкой — там «вкладка»
+   не нужна: справа нет рабочей области, активный пункт — обычная «таблетка» */
 @media (max-width: 767.98px) {
-    .sidebar {
-        top: var(--admin-navbar-height, 7.4rem);
-        padding: 0;
-        /* Меню выше экрана — без прокрутки нижние пункты недоступны */
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior: contain;
-    }
-    /* Компактнее, чтобы на экран телефона влезало больше пунктов */
-    .sidebar .nav-link {
-        padding-top: 14px;
-        padding-bottom: 14px;
-    }
-    .sidebar .tutorial-links {
-        margin-top: 1rem !important;
-        margin-bottom: 1rem !important;
-    }
-}
-.sidebar .nav-link {
-  padding-top: 30px;
-  padding-bottom: 30px;
-}
-.sidebar .nav-item {
-  margin-top: -10px;
+  /* Раскрытие по ☰ — как панель меню на клиентской части: высота по содержимому
+     (не до низа экрана). Иначе Bootstrap считает высоту меню нулевой, анимация
+     проходит впустую и меню появляется рывком только после неё — казалось,
+     что кнопка реагирует с задержкой. Длинное меню прокручивается внутри. */
+  .sidebar {
+    bottom: auto;
+    right: 0;
+    max-height: calc(100dvh - var(--admin-navbar-height, 80px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .admin-sidebar-nav {
+    height: auto;
+    overflow: visible;
+    padding-right: 0.75rem;
+  }
+  .admin-sidebar-link {
+    margin-right: 0;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+  .admin-sidebar-link.active {
+    border-radius: 1.25rem;
+  }
+  .admin-sidebar-link.active::before,
+  .admin-sidebar-link.active::after {
+    display: none;
+  }
 }

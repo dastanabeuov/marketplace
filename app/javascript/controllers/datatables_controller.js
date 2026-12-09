@@ -17,7 +17,9 @@ export default class extends Controller {
   static values = {
     options: { type: Object, default: {} },
     language: { type: String, default: "ru" }, // Параметр для языка
-    columns: { type: Array, default: [] } // Добавляем параметр для колонок
+    columns: { type: Array, default: [] }, // Добавляем параметр для колонок
+    // На телефоне подпись «Поиск:» убирается, её текст уходит в placeholder поля
+    mobilePlaceholder: { type: Boolean, default: false }
   }
 
   async connect() {
@@ -132,7 +134,7 @@ export default class extends Controller {
       // Объединяем пользовательские опции с языковыми настройками
       options = {
         ...options,
-        language: languageData
+        language: this.mobileLanguage(languageData)
       }
 
       // Инициализируем DataTables с опциями
@@ -142,6 +144,18 @@ export default class extends Controller {
       console.error("Ошибка при инициализации DataTable:", error)
       // Пробуем инициализировать без языковых настроек в случае ошибки
       this.dataTable = $(this.tableTarget).DataTable(this.optionsValue)
+    }
+  }
+
+  // На узком экране (как Bootstrap xs) — «Поиск» внутри поля вместо подписи слева
+  mobileLanguage(languageData) {
+    if (!this.mobilePlaceholderValue) return languageData
+    if (!window.matchMedia("(max-width: 575.98px)").matches) return languageData
+
+    return {
+      ...languageData,
+      search: "",
+      searchPlaceholder: (languageData.search || "").replace(/:\s*$/, "")
     }
   }
 
