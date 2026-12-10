@@ -1,14 +1,14 @@
 Rails.application.routes.draw do
-  get "orders/new"
-  get "orders/create"
-  get "orders/show"
   # ⬇️only client resources⬇️
   root to: "home#index"
   get "up" => "rails/health#show", as: :rails_health_check
 
   devise_for :users, controllers: {
     sessions: "users/sessions",
-    registrations: "users/registrations"
+    registrations: "users/registrations",
+    passwords: "users/passwords",
+    confirmations: "users/confirmations",
+    unlocks: "users/unlocks"
   }
 
   resources :companies, only: [ :index, :show ] do
@@ -72,6 +72,8 @@ Rails.application.routes.draw do
   end
 
   scope :admin do
-    devise_for :admin_users, controllers: { sessions: "admin/admins/sessions" }
+    # Блокировка админа снимается только по времени (AdminUser) — страница
+    # «выслать письмо для разблокировки» не нужна.
+    devise_for :admin_users, controllers: { sessions: "admin/admins/sessions" }, skip: :unlocks
   end
 end

@@ -311,3 +311,6 @@ en:
           pending: "Pending"
           issued: "Issued"
           rejected: "Rejected"
+  spam_protection:
+    too_fast: "Too fast! Wait a couple of seconds and submit the form again."
+    rejected: "The form could not be submitted. Reload the page and try again."

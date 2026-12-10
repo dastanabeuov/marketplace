@@ -47,10 +47,57 @@ class Rack::Attack
     end
   end
 
+  # Медленный перебор: короткие окна выше он обходит паузами.
+  # Лимиты с запасом — у мобильных операторов один IP на многих абонентов.
+  throttle("logins/ip/hour", limit: 60, period: 1.hour) do |req|
+    req.ip if req.post? && req.path.end_with?("/sign_in")
+  end
+
+  throttle("logins/email/hour", limit: 20, period: 1.hour) do |req|
+    if req.post? && req.path.end_with?("/sign_in")
+      email = begin
+        req.params.dig("user", "email") || req.params.dig("admin_user", "email")
+      rescue StandardError
+        nil
+      end
+      email.to_s.downcase.strip.presence
+    end
+  end
+
+  # Вход в админку — строже.
+  throttle("admin_logins/ip", limit: 5, period: 1.minute) do |req|
+    req.ip if req.post? && req.path == "/admin/admin_users/sign_in"
+  end
+
   ### Троттлинг регистраций ###
 
   throttle("signups/ip", limit: 5, period: 1.minute) do |req|
     req.ip if req.post? && req.path == "/users"
+  end
+
+  throttle("signups/ip/day", limit: 20, period: 1.day) do |req|
+    req.ip if req.post? && req.path == "/users"
+  end
+
+  ### Формы, отправляющие письма ###
+
+  # Сброс пароля, повторное подтверждение, разблокировка: без лимита ими
+  # заваливают чужой ящик письмами и портят репутацию нашего почтового домена.
+  MAILER_PATHS = %w[/users/password /users/confirmation /users/unlock].freeze
+
+  throttle("mailers/ip", limit: 5, period: 15.minutes) do |req|
+    req.ip if req.post? && MAILER_PATHS.include?(req.path)
+  end
+
+  throttle("mailers/email", limit: 3, period: 1.hour) do |req|
+    if req.post? && MAILER_PATHS.include?(req.path)
+      email = begin
+        req.params.dig("user", "email")
+      rescue StandardError
+        nil
+      end
+      email.to_s.downcase.strip.presence
+    end
   end
 
   ### Троттлинг отправки форм (заказы, корзина, подписка) ###

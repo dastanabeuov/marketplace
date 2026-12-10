@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
 class Users::ConfirmationsController < Devise::ConfirmationsController
+  include SpamProtection
+
+  protect_from_spam only: :create
+
   # GET /resource/confirmation/new
   # def new
   #   super

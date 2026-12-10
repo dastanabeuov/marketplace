@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_05_114032) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_063337) do
   create_table "about_translations", force: :cascade do |t|
     t.integer "about_id", null: false
     t.string "locale", null: false
@@ -80,6 +80,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_05_114032) do
     t.string "last_sign_in_ip"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "failed_attempts", default: 0, null: false
+    t.datetime "locked_at"
     t.index ["email"], name: "index_admin_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_admin_users_on_reset_password_token", unique: true
   end

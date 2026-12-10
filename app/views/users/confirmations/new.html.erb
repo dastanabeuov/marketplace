@@ -5,6 +5,7 @@
         <h2 class="text-center mb-4"><%= t('devise.confirmations.new.resend_confirmation_instructions', default: 'Resend confirmation instructions') %></h2>
 
         <%= form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post, class: 'needs-validation', novalidate: true }) do |f| %>
+          <%= invisible_captcha %>
           <%= render "users/shared/error_messages", resource: resource %>
 
           <div class="mb-3">

@@ -5,6 +5,7 @@
         <h2 class="text-center mb-4"><%= I18n.t('.sign_in', default: 'Log in') %></h2>
 
         <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: 'needs-validation', novalidate: true }) do |f| %>
+          <%= invisible_captcha %>
           <div class="mb-3">
             <%= f.label :email, class: 'form-label' %>
             <%= f.email_field :email, autofocus: true, autocomplete: "email", class: 'form-control', required: true %>

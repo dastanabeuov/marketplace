@@ -1,6 +1,12 @@
 # frozen_string_literal: true
 
 class Users::SessionsController < Devise::SessionsController
+  include SpamProtection
+
+  # Автозаполнение менеджером паролей отправляет вход за секунду — порог
+  # по времени здесь дал бы ложные срабатывания.
+  protect_from_spam only: :create, timestamp_enabled: false
+
   # before_action :configure_sign_in_params, only: [:create]
 
   # GET /resource/sign_in

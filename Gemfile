@@ -97,6 +97,9 @@ gem "sitemap_generator", "~> 6.3"
 # Throttling, IP-blocking, fail2ban для Rack [https://github.com/rack/rack-attack]
 gem "rack-attack", ">= 6.7"
 
+# Honeypot + проверка времени заполнения для форм входа/регистрации [https://github.com/markets/invisible_captcha]
+gem "invisible_captcha", "~> 2.3"
+
 group :development, :test do
   # Strong veribles from secret key [https://github.com/bkeepers/dotenv]
   gem "dotenv-rails", "~> 3.2"

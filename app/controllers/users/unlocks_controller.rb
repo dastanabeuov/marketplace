@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
 class Users::UnlocksController < Devise::UnlocksController
+  include SpamProtection
+
+  protect_from_spam only: :create
+
   # GET /resource/unlock/new
   # def new
   #   super

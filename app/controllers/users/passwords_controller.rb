@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
 class Users::PasswordsController < Devise::PasswordsController
+  include SpamProtection
+
+  protect_from_spam only: :create
+
   # GET /resource/password/new
   # def new
   #   super
